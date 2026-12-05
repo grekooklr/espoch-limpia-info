@@ -16,11 +16,11 @@
         correctLevel: QRCode.CorrectLevel.M
       });
     } else {
-      qrBox.textContent = "No se pudo generar el QR. Abre " + APP_URL;
+      qrBox.textContent = "No se pudo generar el QR.";
     }
   }
 
-  // Copiar enlace
+  // Copiar link
   var copyBtn = document.getElementById("copyBtn");
   var toast = document.getElementById("toast");
   var toastTimer;
@@ -48,12 +48,12 @@
   if (copyBtn) {
     copyBtn.addEventListener("click", function () {
       var done = function () {
-        copyBtn.textContent = "Enlace copiado";
-        showToast("Enlace copiado. Pégalo en WhatsApp o en tu navegador.");
-        setTimeout(function () { copyBtn.textContent = "Copiar enlace"; }, 2500);
+        copyBtn.textContent = "¡Copiado!";
+        showToast("Link copiado. Pégalo en WhatsApp o en tu navegador.");
+        setTimeout(function () { copyBtn.textContent = "Copiar link"; }, 2500);
       };
       var fail = function () {
-        showToast("No se pudo copiar. Selecciona el enlace de abajo y cópialo a mano.");
+        showToast("No se pudo copiar: " + APP_URL);
       };
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(APP_URL).then(done, function () {
@@ -64,4 +64,28 @@
       }
     });
   }
+
+  // Ver QR (solo en móvil)
+  var qrBtn = document.getElementById("qrBtn");
+  var qrPanel = document.getElementById("qrPanel");
+  var qrClose = document.getElementById("qrClose");
+
+  function setQr(open) {
+    if (!qrPanel) return;
+    qrPanel.classList.toggle("is-open", open);
+    if (qrBtn) qrBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open && qrClose) qrClose.focus();
+    if (!open && qrBtn) qrBtn.focus();
+  }
+
+  if (qrBtn) qrBtn.addEventListener("click", function () { setQr(true); });
+  if (qrClose) qrClose.addEventListener("click", function () { setQr(false); });
+  if (qrPanel) {
+    qrPanel.addEventListener("click", function (e) {
+      if (e.target === qrPanel) setQr(false);
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && qrPanel && qrPanel.classList.contains("is-open")) setQr(false);
+  });
 })();
