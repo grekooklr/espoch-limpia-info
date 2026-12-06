@@ -95,15 +95,6 @@ a { color: inherit; }
   letter-spacing: -.01em;
   color: var(--bark);
 }
-.topbar__link {
-  font-weight: 700;
-  text-decoration: none;
-  color: var(--forest);
-  padding: .45rem .95rem;
-  border-radius: 999px;
-  border: 2px solid var(--forest);
-}
-.topbar__link:hover { background: var(--leaf-soft); }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -382,8 +373,7 @@ a { color: inherit; }
   .feature-list { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
-  .topbar__link { display: none; }
-  .btn--big, .access__buttons .btn { width: 100%; }
+  .btn--big, .access__buttons .btn, .hero__actions .btn { width: 100%; }
   .qr img, .qr canvas { width: 180px; height: 180px; }
 }
 
