@@ -235,13 +235,11 @@ a { color: inherit; }
   object-position: top;
   border: var(--line);
   box-shadow: 0 0 0 6px var(--leaf-soft);
-}
-/* Fotos ya recortadas en cuadrado con la cara al centro */
-.member__photo--centro {
-  object-position: center center;
   background: var(--cream-deep);
   margin-bottom: 1.4rem;
 }
+/* Fotos ya recortadas en cuadrado con la cara al centro */
+.member__photo--centro { object-position: center center; }
 .member__name {
   font-family: var(--font-display);
   font-weight: 700;
